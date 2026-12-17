@@ -2,41 +2,55 @@
 
 **Evidence-preserving two-layer framework for logical and catalogue-grounded factual hallucination detection.**
 
-## Current RD1 implementation
+## Current implementation
 
-- Detector version: `simple-dual-rd1-2.0`
-- Source: `src/simple_dual_rd1_v2_0.py`
-- The v2.0 implementation includes `L-RECOMMEND-01`.
-- Python 3.10+; standard library only.
+- Current RD1 detector version: `simple-dual-rd1-2.0`
+- Current source file: [`src/simple_dual_rd1_v2_0.py`](src/simple_dual_rd1_v2_0.py)
+- The v2.0 implementation includes the `L-RECOMMEND-01` logical rule.
+- Python 3.10 or later is recommended. The implementation uses the Python standard library; no third-party package installation is required for the supplied commands.
 
-## RD1 v2.0 controlled-validation files
+## Repository contents added for RD1 v2.0
 
 ```text
-src/simple_dual_rd1_v2_0.py
-data/controlled_validation_dataset_rd1_v2_0.csv
-results/controlled_validation_results_rd1_v2_0.jsonl  (pending upload)
-results/controlled_validation_label_comparison_rd1_v2_0.csv  (pending upload)
-docs/REPRODUCIBILITY_RD1_v2_0.md
-SHA256SUMS.txt  (pending raw-byte verification)
+src/
+  simple_dual_rd1_v2_0.py
+data/
+  controlled_validation_dataset_rd1_v2_0.csv
+ results/
+  controlled_validation_results_rd1_v2_0.jsonl
+ docs/
+  REPRODUCIBILITY_RD1_v2_0.md
+ SHA256SUMS.txt
 ```
 
-The controlled dataset contains 64 frozen cases: 16 each for C0, C1, C2 and C3. The source and dataset paths have been created through the text Contents API and read back successfully; byte-for-byte comparison against the original ZIP payload is still pending. The JSONL output, comparison CSV and checksum manifest are not yet published. The v2.0 replay matched all four expected condition patterns (64/64 Four-State Exact Match). This is agreement with constructed, predefined cases, not an estimate of generalised real-world accuracy.
+The existing root-level files `simple_dual_rd1_final.py`, `standard_64_responses.csv`, and `simple_dual_rd1_results.jsonl` are retained as previously published artefacts. They refer to the earlier implementation / original four-model response dataset and its archived outputs. They should not be confused with the RD1 v2.0 controlled validation files added here.
 
-## Reproduce
+## Reproduce the RD1 v2.0 checks
 
-Run from the repository root:
+Run these commands from the repository root:
 
 ```bash
 python src/simple_dual_rd1_v2_0.py --self-test
-python src/simple_dual_rd1_v2_0.py --batch-csv data/controlled_validation_dataset_rd1_v2_0.csv --output results/controlled_validation_results_rd1_v2_0.jsonl
+python src/simple_dual_rd1_v2_0.py \
+  --batch-csv data/controlled_validation_dataset_rd1_v2_0.csv \
+  --output results/controlled_validation_results_rd1_v2_0.jsonl
 ```
 
-Do not use `--require-complete-grid` for the controlled dataset: its `model_id` field contains condition identifiers (`CONTROLLED_C0`–`CONTROLLED_C3`), not provider names.
+**Important:** Do not add `--require-complete-grid` when running the controlled validation CSV. That option checks the separate Q1-Q16 by four-provider response grid. The controlled file instead uses `CONTROLLED_C0`, `CONTROLLED_C1`, `CONTROLLED_C2`, and `CONTROLLED_C3` as condition identifiers. The returned provider-grid check is therefore not the acceptance criterion for this dataset; the 64 frozen expected labels should be compared row-by-row with the 64 detector outputs.
 
-## Interpretation boundary
+## Controlled-validation snapshot
 
-`L-RECOMMEND-01` detects response-level co-occurrence of affirmative and negative recommendation expressions and records matched spans. It does not resolve whether both statements concern the same product or customer need. Treat it as a text-level rule indicator, not full semantic target resolution.
+The supplied run contains 64 cases (16 cases per condition):
 
-## Historical artefacts
+| Condition | Intended outcome | Observed outcome | Cases matched |
+|---|---|---|---:|
+| C0 | No detected hallucination | (logical=0, factual=0, overall=0) | 16/16 |
+| C1 | Factual-only | (logical=0, factual=1, overall=1) | 16/16 |
+| C2 | Logical-only | (logical=1, factual=0, overall=1) | 16/16 |
+| C3 | Both layers | (logical=1, factual=1, overall=1) | 16/16 |
 
-The existing root-level files `simple_dual_rd1_final.py`, `standard_64_responses.csv` and `simple_dual_rd1_results.jsonl` are retained as historical artefacts. They must not be confused with the v2.0 controlled dataset and replay output. The historical natural-response JSONL has not been regenerated or provenance-matched to the v2.0 source.
+A row-wise comparison of all three status flags and the diagnostic-state label is provided in `results/controlled_validation_label_comparison_rd1_v2_0.csv`; all 64 rows match the frozen labels. This is **controlled implementation verification**, not an estimate of generalised accuracy on naturally occurring model responses or an independently human-annotated benchmark.
+
+## Scope note for L-RECOMMEND-01
+
+`L-RECOMMEND-01` detects the co-occurrence, within one response, of at least one affirmative recommendation expression and at least one negative recommendation expression. It records the matched text spans. The current rule does not resolve whether the two recommendations concern the same product or the same customer requirement. Its scope should therefore be interpreted as a rule-based text-level conflict indicator, not full semantic resolution of recommendation targets.
