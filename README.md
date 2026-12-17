@@ -14,13 +14,13 @@
 ```text
 src/simple_dual_rd1_v2_0.py
 data/controlled_validation_dataset_rd1_v2_0.csv
-results/controlled_validation_results_rd1_v2_0.jsonl
-results/controlled_validation_label_comparison_rd1_v2_0.csv
+results/controlled_validation_results_rd1_v2_0.jsonl  (pending upload)
+results/controlled_validation_label_comparison_rd1_v2_0.csv  (pending upload)
 docs/REPRODUCIBILITY_RD1_v2_0.md
-SHA256SUMS.txt
+SHA256SUMS.txt  (pending raw-byte verification)
 ```
 
-The controlled dataset contains 64 frozen cases: 16 each for C0, C1, C2 and C3. The v2.0 replay matched all four expected condition patterns (64/64 Four-State Exact Match). This is agreement with constructed, predefined cases, not an estimate of generalised real-world accuracy.
+The controlled dataset contains 64 frozen cases: 16 each for C0, C1, C2 and C3. The source and dataset paths have been created through the text Contents API and read back successfully; byte-for-byte comparison against the original ZIP payload is still pending. The JSONL output, comparison CSV and checksum manifest are not yet published. The v2.0 replay matched all four expected condition patterns (64/64 Four-State Exact Match). This is agreement with constructed, predefined cases, not an estimate of generalised real-world accuracy.
 
 ## Reproduce
 
