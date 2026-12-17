@@ -997,7 +997,8 @@ def _price_claims_are_compatible(text: str, prices: list[Proposition]) -> bool:
     relevant_sentences = " ".join(_sentence_for_span(text, prop) for prop in prices).lower()
     range_or_role_markers = (
         r"\b(?:range|ranges|ranging|priced)\s+(?:from|between)\b",
-        r"\bbetween\b.{0,80}\band\b",        r"\bfrom\b.{0,80}\bto\b",
+        r"\bbetween\b.{0,80}\band\b",
+        r"\bfrom\b.{0,80}\bto\b",
         r"\bup\s+to\b",
         r"\boriginal\s+price\b",
         r"\b(?:on\s+sale|sale\s+price|discounted\s+price|after\s+a\s+discount)\b",
@@ -1996,7 +1997,8 @@ def main() -> None:
                     "summary": summary,
                 },
                 ensure_ascii=False,
-                indent=2,            )
+                indent=2,
+            )
         )
 
 
